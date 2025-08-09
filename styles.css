@@ -1,0 +1,653 @@
+/* CSS Variables */
+:root {
+    /* Colors */
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --cyan-400: #22d3ee;
+    --cyan-500: #06b6d4;
+    --cyan-600: #0891b2;
+    --violet-500: #8b5cf6;
+    --violet-600: #7c3aed;
+    --pink-500: #ec4899;
+    --emerald-400: #34d399;
+    --emerald-500: #10b981;
+    --amber-500: #f59e0b;
+    --red-500: #ef4444;
+    --white: #ffffff;
+    
+    /* Fonts */
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--slate-900);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Grid Background */
+.grid-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    z-index: -2;
+}
+
+/* Floating Particles */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--cyan-500);
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: float 6s ease-in-out infinite;
+}
+
+.particle:nth-child(even) {
+    animation-delay: -3s;
+    animation-duration: 8s;
+}
+
+.particle:nth-child(3n) {
+    animation-delay: -1.5s;
+    animation-duration: 7s;
+}
+
+/* Container and Layout */
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1024px;
+}
+
+/* Header Section */
+.header-section {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Logo */
+.logo-container {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.logo {
+    position: relative;
+    width: 6rem;
+    height: 6rem;
+    background: linear-gradient(135deg, var(--cyan-500), var(--violet-500));
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    /* Remove: animation: pulse-slow 3s ease-in-out infinite, rotate3d 10s linear infinite; */
+    animation: pulse-slow 3s ease-in-out infinite, logo-bounce 2s ease-in-out infinite;
+    z-index: 2;
+}
+
+
+.logo-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    opacity: 0.2;
+    z-index: 1;
+}
+
+.logo-overlay-2 {
+    background: transparent !important;
+    opacity: 0 !important;
+    animation: none !important;
+}
+
+
+/* Main Title */
+.main-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+}
+
+.main-title .highlight {
+    color: var(--cyan-400);
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--slate-300);
+    font-family: var(--font-mono);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Glitch Text Effect */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.glitch-text::before {
+    animation: glitch 2s infinite;
+    color: var(--pink-500);
+    z-index: -1;
+}
+
+.glitch-text::after {
+    animation: glitch 2s infinite reverse;
+    color: var(--cyan-400);
+    z-index: -2;
+}
+
+/* Glass Cards */
+.content-cards {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    animation: fadeInUp 1s ease-out;
+}
+
+.glass-card:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.card-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.card-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.tools-icon {
+    color: var(--amber-500);
+    animation: rotate-gentle 4s ease-in-out infinite;
+}
+
+.plane-icon {
+    color: var(--violet-500);
+    animation: fly 3s ease-in-out infinite;
+}
+
+.card-content {
+    color: var(--slate-300);
+    line-height: 1.7;
+}
+
+.card-content p {
+    margin-bottom: 1rem;
+}
+
+.card-content p:last-child {
+    margin-bottom: 0;
+}
+
+.highlight-name {
+    color: var(--cyan-400);
+    font-weight: 600;
+}
+
+/* Email Link */
+.email-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--slate-300);
+    transition: all 0.3s ease;
+    animation: slideIn 1s ease-out;
+}
+
+.email-link:hover {
+    color: var(--cyan-400);
+}
+
+.email-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.email-link:hover .email-icon {
+    animation: bounce 1s infinite;
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.newsletter-section h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.newsletter-section p {
+    color: var(--slate-300);
+    margin-bottom: 1.5rem;
+}
+
+.email-form {
+    display: flex;
+    gap: 1rem;
+    max-width: 28rem;
+    margin: 0 auto;
+}
+
+.email-input {
+    flex: 1;
+    background: var(--slate-800);
+    border: 1px solid var(--slate-600);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.email-input::placeholder {
+    color: var(--slate-400);
+}
+
+.email-input:focus {
+    border-color: var(--cyan-500);
+}
+
+.submit-btn {
+    background: linear-gradient(90deg, var(--cyan-500), var(--violet-500));
+    color: var(--white);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(90deg, var(--cyan-600), var(--violet-600));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+.footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--slate-400);
+    animation: fadeIn 1s ease-out 0.5s both;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+}
+
+.footer-content i {
+    color: var(--cyan-500);
+}
+
+/* Animations */
+@keyframes pulse-slow {
+    0%, 100% { 
+        opacity: 1; 
+    }
+    50% { 
+        opacity: 0.8; 
+    }
+}
+
+/* Add your new keyframes here */
+@keyframes logo-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px); /* Adjust -10px for a gentle bounce */
+    }
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px); 
+    }
+    50% { 
+        transform: translateY(-20px); 
+    }
+}
+
+@keyframes glitch {
+    0%, 100% { 
+        transform: translate(0); 
+    }
+    10% { 
+        transform: translate(-2px, -1px); 
+    }
+    20% { 
+        transform: translate(2px, 1px); 
+    }
+    30% { 
+        transform: translate(-1px, 2px); 
+    }
+    40% { 
+        transform: translate(1px, -1px); 
+    }
+    50% { 
+        transform: translate(-2px, 1px); 
+    }
+    60% { 
+        transform: translate(2px, -2px); 
+    }
+    70% { 
+        transform: translate(-1px, -1px); 
+    }
+    80% { 
+        transform: translate(1px, 2px); 
+    }
+    90% { 
+        transform: translate(-2px, -1px); 
+    }
+}
+
+@keyframes glitch-overlay1 {
+    0%, 100% { 
+        transform: translateX(0); 
+    }
+    20% { 
+        transform: translateX(2px); 
+    }
+    40% { 
+        transform: translateX(-2px); 
+    }
+    60% { 
+        transform: translateX(1px); 
+    }
+    80% { 
+        transform: translateX(-1px); 
+    }
+}
+
+@keyframes glitch-overlay2 {
+    0%, 100% { 
+        transform: translateX(0); 
+    }
+    25% { 
+        transform: translateX(-1px); 
+    }
+    50% { 
+        transform: translateX(2px); 
+    }
+    75% { 
+        transform: translateX(-2px); 
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 1; 
+    }
+    50% { 
+        opacity: 0.7; 
+    }
+}
+
+@keyframes pulse-slow {
+    0%, 100% { 
+        opacity: 1; 
+    }
+    50% { 
+        opacity: 0.8; 
+    }
+}
+
+@keyframes rotate3d {
+    0% { 
+        transform: rotateY(0deg); 
+    }
+    100% { 
+        transform: rotateY(360deg); 
+    }
+}
+
+@keyframes rotate-gentle {
+    0%, 100% { 
+        transform: rotate(0deg); 
+    }
+    50% { 
+        transform: rotate(15deg); 
+    }
+}
+
+@keyframes fly {
+    0%, 100% { 
+        transform: translateX(0) translateY(0); 
+    }
+    25% { 
+        transform: translateX(5px) translateY(-5px); 
+    }
+    75% { 
+        transform: translateX(-3px) translateY(3px); 
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+    }
+    to { 
+        opacity: 1; 
+    }
+}
+
+@keyframes fadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateX(-20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .main-title {
+        font-size: 4.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .content-cards {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .glass-card {
+        padding: 1.5rem;
+    }
+    
+    .email-form {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .footer-content {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .logo {
+        width: 5rem;
+        height: 5rem;
+        font-size: 1.875rem;
+    }
+    
+    .card-header h2 {
+        font-size: 1.25rem;
+    }
+    
+    .card-icon {
+        font-size: 1.25rem;
+    }
+}
+
+/* Accessibility and Performance Optimizations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus states for accessibility */
+.email-input:focus,
+.submit-btn:focus {
+    outline: 2px solid var(--cyan-500);
+    outline-offset: 2px;
+}
+
+.email-link:focus {
+    outline: 2px solid var(--cyan-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
